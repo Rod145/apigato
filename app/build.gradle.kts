@@ -22,12 +22,12 @@ android {
 
     buildTypes {
         debug {
-            // 10.0.2.2 es la computadora vista desde el emulador (php artisan serve)
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8000/api/\"")
+            // url de ngrok que apunta a la api (php artisan serve)
+            buildConfigField("String", "BASE_URL", "\"https://lenora-swampiest-axton.ngrok-free.dev/api/\"")
         }
 
         release {
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8000/api/\"")
+            buildConfigField("String", "BASE_URL", "\"https://lenora-swampiest-axton.ngrok-free.dev/api/\"")
             isMinifyEnabled = false
             optimization {
                 enable = false

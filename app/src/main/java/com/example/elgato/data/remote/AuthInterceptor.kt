@@ -11,6 +11,7 @@ class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
         val token = runBlocking { tokenManager.token.first() }
         val request = chain.request().newBuilder()
             .header("Accept", "application/json")
+            .header("ngrok-skip-browser-warning", "true") // para que ngrok no mande su pagina de aviso
             .apply { if (token != null) header("Authorization", "Bearer " + token) }
             .build()
 
