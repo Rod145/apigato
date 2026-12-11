@@ -2,7 +2,9 @@ package com.example.elgato.ui.screens.historial
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.elgato.ui.components.cajaPartida
 import com.example.elgato.ui.components.cargando
+import com.example.elgato.ui.components.fotoGato
 import com.example.elgato.ui.components.mensajeError
 import com.example.elgato.ui.components.partidasEjemplo
 import com.example.elgato.ui.theme.ELGATOTheme
@@ -59,7 +62,11 @@ fun HistorialContenido(state: HistorialState, onBack: () -> Unit, onPartidaClick
             } else if (state.mensaje != "" && state.partidas.isEmpty()) {
                 mensajeError(state.mensaje, reintentar = onReintentar)
             } else if (state.partidas.isEmpty()) {
-                Text("Aún no has jugado ninguna partida", modifier = Modifier.align(Alignment.Center))
+                Column(modifier = Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+                    fotoGato(120.dp)
+                    Spacer(modifier = Modifier.padding(top = 16.dp))
+                    Text("Aún no has jugado ninguna partida")
+                }
             } else {
                 LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(state.partidas) { partida ->

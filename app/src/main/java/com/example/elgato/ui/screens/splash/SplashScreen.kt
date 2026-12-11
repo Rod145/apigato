@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.elgato.ui.components.azul
+import com.example.elgato.ui.components.fotoGato
 import com.example.elgato.ui.theme.ELGATOTheme
 
 @Composable
@@ -37,7 +38,7 @@ fun SplashScreen(onResult: (Boolean) -> Unit, viewmodel: SplashViewModel = viewM
 @Composable
 fun SplashContenido() {
     Column(modifier = Modifier.fillMaxSize().background(azul), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("X O", color = Color.White, fontSize = 64.sp, fontWeight = FontWeight.Bold)
+        fotoGato(160.dp)
         Spacer(modifier = Modifier.padding(top = 16.dp))
         Text("El Gato", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.padding(top = 24.dp))

@@ -25,7 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.elgato.ui.components.azul
+import com.example.elgato.ui.components.fotoGato
 import com.example.elgato.ui.components.cajaError
 import com.example.elgato.ui.components.verificarCorreo
 import com.example.elgato.ui.components.verificarVacio
@@ -60,7 +60,8 @@ fun LoginScreen(onLoggedIn: () -> Unit, onRegisterClick: () -> Unit, viewmodel: 
 fun LoginContenido(state: LoginState, onEmail: (String) -> Unit, onPassword: (String) -> Unit, onEntrar: () -> Unit, onRegisterClick: () -> Unit) {
     Scaffold { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("X O", color = azul, fontSize = 56.sp, fontWeight = FontWeight.Bold)
+            fotoGato(140.dp)
+            Spacer(modifier = Modifier.padding(top = 12.dp))
             Text("El Gato", fontSize = 28.sp, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.padding(top = 24.dp))
             OutlinedTextField(

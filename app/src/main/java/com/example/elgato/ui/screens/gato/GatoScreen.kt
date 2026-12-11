@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.elgato.ui.components.azul
 import com.example.elgato.ui.components.cajaError
+import com.example.elgato.ui.components.fotoGato
 import com.example.elgato.ui.components.rojo
 import com.example.elgato.ui.components.tablero
 import com.example.elgato.ui.components.textoGanador
@@ -83,6 +84,8 @@ fun GatoContenido(
     ) { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             if (!state.jugando) {
+                fotoGato(120.dp)
+                Spacer(modifier = Modifier.padding(top = 16.dp))
                 Text("¿Quién empieza?", fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 Row {

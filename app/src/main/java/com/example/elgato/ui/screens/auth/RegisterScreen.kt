@@ -22,6 +22,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -29,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.elgato.ui.components.cajaError
+import com.example.elgato.ui.components.fotoGato
 import com.example.elgato.ui.components.verificarCorreo
 import com.example.elgato.ui.components.verificarPassword
 import com.example.elgato.ui.components.verificarVacio
@@ -75,7 +77,9 @@ fun RegisterContenido(state: RegisterState, onNombre: (String) -> Unit, onEmail:
             )
         }
     ) { padding ->
-        Column(modifier = Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
+        Column(modifier = Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            fotoGato(100.dp)
+            Spacer(modifier = Modifier.padding(top = 16.dp))
             OutlinedTextField(
                 value = state.nombre,
                 onValueChange = onNombre,
