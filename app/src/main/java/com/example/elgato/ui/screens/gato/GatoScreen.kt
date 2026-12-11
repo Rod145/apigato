@@ -83,7 +83,6 @@ fun GatoContenido(
     ) { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             if (!state.jugando) {
-                // antes de jugar se elige quien empieza
                 Text("¿Quién empieza?", fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 Row {

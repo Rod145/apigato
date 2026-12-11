@@ -28,14 +28,12 @@ data class GatoState(
     val sesionCerrada: Boolean = false
 )
 
-// las 8 formas de ganar (3 filas, 3 columnas y 2 diagonales)
 val lineas = listOf(
     listOf(0, 1, 2), listOf(3, 4, 5), listOf(6, 7, 8),
     listOf(0, 3, 6), listOf(1, 4, 7), listOf(2, 5, 8),
     listOf(0, 4, 8), listOf(2, 4, 6)
 )
 
-// regresa "X" u "O" si alguien hizo 3 en linea, si no regresa ""
 fun revisarGanador(tablero: List<String>): String {
     for (linea in lineas) {
         val a = tablero[linea[0]]
@@ -70,7 +68,6 @@ class GatoViewModel(private val partidaRepository: PartidaRepository, private va
 
         _uiState.update { it.copy(tablero = tablero, movimientos = movimientos, turno = siguiente, ganador = ganador, empate = empate) }
 
-        // cuando se acaba la partida se manda a la api
         if (ganador != "" || empate) {
             guardar()
         }

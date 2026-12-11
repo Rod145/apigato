@@ -22,7 +22,6 @@ android {
 
     buildTypes {
         debug {
-            // url de ngrok que apunta a la api (php artisan serve)
             buildConfigField("String", "BASE_URL", "\"https://lenora-swampiest-axton.ngrok-free.dev/api/\"")
         }
 

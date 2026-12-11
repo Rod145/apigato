@@ -25,7 +25,6 @@ fun ElGatoNavigation(container: AppContainer) {
     val navigator = remember(backStack) { Navigator(backStack) }
     val activity = LocalActivity.current
 
-    // si el token se borra (expiro o cerro sesion) se regresa al login
     val isLoggedIn by container.authRepository.isLoggedIn.collectAsStateWithLifecycle(initialValue = true)
     LaunchedEffect(isLoggedIn) {
         if (!isLoggedIn && navigator.current !in listOf(Splash, Login, Register)) {

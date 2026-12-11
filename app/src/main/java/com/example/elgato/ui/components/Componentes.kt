@@ -61,12 +61,10 @@ fun verificarPassword(texto: String): Boolean {
     return false
 }
 
-// la api manda el tablero como "XXXOO----", aqui se pasa a una lista de 9 casillas
 fun casillas(tablero: String): List<String> {
     return tablero.map { if (it == '-') "" else it.toString() }
 }
 
-// "2026-12-10T18:30:00.000000Z" -> "2026-12-10 18:30"
 fun fecha(texto: String?): String {
     if (texto == null || texto.length < 16) {
         return ""
@@ -112,7 +110,6 @@ fun casilla(valor: String, tamano: Dp, onClick: () -> Unit) {
     }
 }
 
-// tablero de 3x3, se usa grande para jugar y chico en el historial
 @Composable
 fun tablero(casillas: List<String>, tamano: Dp, onClick: (Int) -> Unit = {}) {
     Column {
