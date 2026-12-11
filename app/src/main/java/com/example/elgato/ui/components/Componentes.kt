@@ -32,6 +32,9 @@ import androidx.compose.ui.unit.sp
 import com.example.elgato.R
 import com.example.elgato.data.remote.dto.MovimientoDto
 import com.example.elgato.data.remote.dto.PartidaDto
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 val rojo = Color(0xFFC62828)
 val azul = Color(0xFF1565C0)
@@ -72,10 +75,11 @@ fun casillas(tablero: String): List<String> {
 }
 
 fun fecha(texto: String?): String {
-    if (texto == null || texto.length < 16) {
+    if (texto == null) {
         return ""
     }
-    return texto.substring(0, 10) + " " + texto.substring(11, 16)
+    val hora = Instant.parse(texto).atZone(ZoneId.systemDefault())
+    return hora.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
 }
 
 fun textoGanador(ganador: String?): String {
